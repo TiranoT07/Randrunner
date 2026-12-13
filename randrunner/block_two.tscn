@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bo6riwg6sdd0p"]
+
+[ext_resource type="Script" uid="uid://dc8vno7y64w0x" path="res://block_two.gd" id="1_qfm0g"]
+[ext_resource type="Texture2D" uid="uid://bnlbqyrikoy1x" path="res://Block2.png" id="1_s15jc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhjbp"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfm0g"]
+size = Vector2(4, 4)
+
+[node name="BlockTwo" type="AnimatableBody2D" unique_id=302697021]
+collision_layer = 2
+script = ExtResource("1_qfm0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1004605156]
+shape = SubResource("RectangleShape2D_uhjbp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1293519535]
+texture_filter = 1
+texture = ExtResource("1_s15jc")
+
+[node name="QueueFree" type="Area2D" parent="." unique_id=2002925597]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QueueFree" unique_id=1829739458]
+shape = SubResource("RectangleShape2D_qfm0g")

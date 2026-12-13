@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://bu3ij5mvbbp4m"]
+
+[ext_resource type="Texture2D" uid="uid://ythugsxo88ph" path="res://Character.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dsrofnwkshafx" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="AudioStream" uid="uid://divvexn812jt6" path="res://Gunshot.mp3" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhjbp"]
+size = Vector2(8, 26)
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "fall"
+length = 0.36666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+resource_name = "jump"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_2hs0m"]
+resource_name = "slide"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "walk"
+length = 0.6333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
+_data = {
+&"RESET": SubResource("Animation_onrkg"),
+&"fall": SubResource("Animation_hqtel"),
+&"jump": SubResource("Animation_sweqy"),
+&"slide": SubResource("Animation_2hs0m"),
+&"walk": SubResource("Animation_i3pqv")
+}
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1inyu"]
+lifetime_randomness = 1.0
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 0.0
+initial_velocity_min = 1.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, -100, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1inyu"]
+size = Vector2(8, 26)
+
+[node name="Player" type="CharacterBody2D" unique_id=1338307217]
+collision_layer = 129
+collision_mask = 134
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=197441181]
+texture_filter = 1
+texture = ExtResource("1_4flbx")
+hframes = 5
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=824663795]
+unique_name_in_owner = true
+position = Vector2(1, 3)
+shape = SubResource("RectangleShape2D_uhjbp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=746027453]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_hqtel")
+
+[node name="Slowdown" type="Timer" parent="." unique_id=1927173352]
+wait_time = 0.2
+autostart = true
+
+[node name="RunParticles" type="GPUParticles2D" parent="." unique_id=2080921909]
+unique_name_in_owner = true
+modulate = Color(0.46464962, 0.29251102, 0.53933036, 1)
+position = Vector2(0, 16)
+rotation = -3.1415927
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_1inyu")
+
+[node name="End" type="Area2D" parent="." unique_id=1516775296]
+
+[node name="EndHitbox" type="CollisionShape2D" parent="End" unique_id=806975831]
+unique_name_in_owner = true
+position = Vector2(1, 3)
+shape = SubResource("RectangleShape2D_1inyu")
+
+[node name="Gun" type="Marker2D" parent="." unique_id=1833264603]
+unique_name_in_owner = true
+position = Vector2(11, -1.5)
+
+[node name="Gunshot" type="AudioStreamPlayer2D" parent="." unique_id=233743413]
+unique_name_in_owner = true
+stream = ExtResource("3_i3pqv")
+volume_db = -8.0
+pitch_scale = 1.6
+
+[connection signal="timeout" from="Slowdown" to="." method="_on_slowdown_timeout"]

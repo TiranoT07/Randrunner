@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c7mkab8ev0l6"
+path="res://.godot/imported/LonePeakMusic - Highway 1 (16 Bit Retro Gaming Version).mp3-7e88b8e7e174bb56fda71ae0095951ee.mp3str"
+
+[deps]
+
+source_file="res://LonePeakMusic - Highway 1 (16 Bit Retro Gaming Version).mp3"
+dest_files=["res://.godot/imported/LonePeakMusic - Highway 1 (16 Bit Retro Gaming Version).mp3-7e88b8e7e174bb56fda71ae0095951ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

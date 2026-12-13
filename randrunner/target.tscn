@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://12ia2wu6as8h"]
+
+[ext_resource type="Script" uid="uid://dsnu4p60l5ace" path="res://target.gd" id="1_e1yvt"]
+[ext_resource type="Texture2D" uid="uid://dxbd5glwpmwrm" path="res://Objetive.png" id="1_t2jmu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhjbp"]
+size = Vector2(16, 16)
+
+[node name="Target" type="AnimatableBody2D" unique_id=646988678]
+collision_layer = 199
+collision_mask = 7
+script = ExtResource("1_e1yvt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=824092457]
+texture_filter = 1
+texture = ExtResource("1_t2jmu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733534034]
+shape = SubResource("RectangleShape2D_uhjbp")
